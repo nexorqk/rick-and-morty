@@ -1,0 +1,93 @@
+:root {
+  font-family: var(--body-font);
+  font-weight: 400;
+  line-height: 1.5;
+  color: #12323c;
+  background:
+    radial-gradient(circle at top, rgba(213, 255, 121, 0.4), transparent 28%),
+    linear-gradient(180deg, #f4f4ef 0%, #eff9f4 45%, #e5f3f5 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --body-font:
+    'Aptos',
+    'Segoe UI Variable Text',
+    'Segoe UI',
+    'SF Pro Text',
+    'Avenir Next',
+    'Helvetica Neue',
+    Roboto,
+    'Noto Sans',
+    Ubuntu,
+    Cantarell,
+    'Liberation Sans',
+    Arial,
+    sans-serif;
+  --display-font:
+    'Aptos Display',
+    'Segoe UI Black',
+    'Arial Black',
+    'Helvetica Neue Condensed Black',
+    'Franklin Gothic Heavy',
+    Impact,
+    Haettenschweiler,
+    'Trebuchet MS',
+    sans-serif;
+  --text: #17353f;
+  --muted-text: #5d777c;
+  --brand-blue: #1d8cc0;
+  --brand-deep: #0e5966;
+  --brand-green: #39b98c;
+  --panel-shadow: 0 12px 30px rgba(16, 65, 70, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(138, 248, 168, 0.14), transparent 18%),
+    radial-gradient(circle at 80% 5%, rgba(121, 195, 255, 0.16), transparent 22%),
+    linear-gradient(180deg, #f5f6f0 0%, #edf8f3 48%, #e7f3f4 100%);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(16, 60, 70, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 60, 70, 0.018) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.8), transparent 82%);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+#root {
+  min-height: 100vh;
+}
