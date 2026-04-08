@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { Theme } from '../lib/theme'
 
 interface ThemeToggleProps {
@@ -6,6 +7,7 @@ interface ThemeToggleProps {
 }
 
 export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
+  const { t } = useTranslation()
   const isDarkTheme = theme === 'dark'
 
   return (
@@ -13,12 +15,14 @@ export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
       className="theme-toggle"
       type="button"
       onClick={onToggle}
-      aria-label={isDarkTheme ? 'Switch to light theme' : 'Switch to dark theme'}
+      aria-label={isDarkTheme ? t('common.switchToLightTheme') : t('common.switchToDarkTheme')}
       aria-pressed={isDarkTheme}
     >
       <span className="theme-toggle-copy">
-        <span className="theme-toggle-kicker">Theme</span>
-        <span className="theme-toggle-state">{isDarkTheme ? 'Dark' : 'Light'}</span>
+        <span className="theme-toggle-kicker">{t('common.theme')}</span>
+        <span className="theme-toggle-state">
+          {isDarkTheme ? t('common.themeDark') : t('common.themeLight')}
+        </span>
       </span>
 
       <span className="theme-toggle-track" aria-hidden="true">

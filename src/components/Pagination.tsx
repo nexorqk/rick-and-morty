@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 interface PaginationProps {
   page: number
   totalPages: number
@@ -23,6 +25,8 @@ export function Pagination({
   disabled = false,
   onPageChange,
 }: PaginationProps) {
+  const { t } = useTranslation()
+
   if (totalPages <= 1) {
     return null
   }
@@ -30,14 +34,14 @@ export function Pagination({
   const pages = buildPageWindow(page, totalPages)
 
   return (
-    <nav className="pagination" aria-label="Character pages">
+    <nav className="pagination" aria-label={t('pagination.ariaLabel')}>
       <button
         className="page-button"
         type="button"
         onClick={() => onPageChange(page - 1)}
         disabled={disabled || page === 1}
       >
-        Previous
+        {t('pagination.previous')}
       </button>
 
       <div className="pagination-pages">
@@ -68,7 +72,7 @@ export function Pagination({
         onClick={() => onPageChange(page + 1)}
         disabled={disabled || page === totalPages}
       >
-        Next
+        {t('pagination.next')}
       </button>
     </nav>
   )

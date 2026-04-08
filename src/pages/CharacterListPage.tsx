@@ -7,9 +7,10 @@ import {
   useEffectEvent,
   useTransition,
 } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useLocation, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
-import { fetchCharacters } from '../api/rickAndMorty'
+import { ApiError, fetchCharacters } from '../api/rickAndMorty'
 import { CharacterCard } from '../components/CharacterCard'
 import { FilterBar } from '../components/FilterBar'
 import { Pagination } from '../components/Pagination'
@@ -31,6 +32,7 @@ function LoadingGrid() {
 }
 
 export function CharacterListPage() {
+  const { t } = useTranslation()
   const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
   const [isTransitionPending, startTransition] = useTransition()
@@ -55,13 +57,18 @@ export function CharacterListPage() {
     placeholderData: keepPreviousData,
   })
 
-  const showErrorToast = useEffectEvent((message: string) => {
+  const showErrorToast = useEffectEvent((error: Error) => {
+    const message =
+      error instanceof ApiError && error.translationKey
+        ? t(error.translationKey)
+        : error.message || t('list.errorFallback')
+
     toast.error(message)
   })
 
   useEffect(() => {
     if (charactersQuery.isError) {
-      showErrorToast(charactersQuery.error.message)
+      showErrorToast(charactersQuery.error)
     }
   }, [charactersQuery.error, charactersQuery.isError])
 
@@ -73,15 +80,14 @@ export function CharacterListPage() {
     <section className="page-surface">
       <div className="page-toolbar">
         <div>
-          <h2 className="page-title">Character roster</h2>
-          <p className="page-copy">
-            Search by name, narrow the universe with quick filters, and open any
-            card for a fuller profile.
-          </p>
+          <h2 className="page-title">{t('list.title')}</h2>
+          <p className="page-copy">{t('list.copy')}</p>
         </div>
 
         <span className="page-pill">
-          {totalCharacters > 0 ? `${totalCharacters} results` : 'Live search'}
+          {totalCharacters > 0
+            ? t('list.results', { count: totalCharacters })
+            : t('list.liveSearch')}
         </span>
       </div>
 
@@ -132,16 +138,19 @@ export function CharacterListPage() {
 
         {charactersQuery.isError && !charactersQuery.data ? (
           <div className="error-state" role="alert">
-            <strong>The portal connection broke.</strong>
+            <strong>{t('list.errorTitle')}</strong>
             <p>
-              {charactersQuery.error.message || 'The character feed could not be loaded.'}
+              {charactersQuery.error instanceof ApiError &&
+              charactersQuery.error.translationKey
+                ? t(charactersQuery.error.translationKey)
+                : charactersQuery.error.message || t('list.errorFallback')}
             </p>
             <button
               className="retry-button"
               type="button"
               onClick={() => void charactersQuery.refetch()}
             >
-              Retry
+              {t('common.retry')}
             </button>
           </div>
         ) : null}
@@ -150,14 +159,14 @@ export function CharacterListPage() {
         !charactersQuery.isError &&
         charactersQuery.data?.results.length === 0 ? (
           <div className="empty-state">
-            <strong>No characters matched this dimension.</strong>
-            <p>Try clearing one of the filters or broadening the search term.</p>
+            <strong>{t('list.emptyTitle')}</strong>
+            <p>{t('list.emptyCopy')}</p>
             <button
               className="ghost-button"
               type="button"
               onClick={() => updateSearch(DEFAULT_FILTERS)}
             >
-              Reset filters
+              {t('common.resetFilters')}
             </button>
           </div>
         ) : null}

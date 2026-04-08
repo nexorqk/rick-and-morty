@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Toaster } from 'sonner'
 import { Link, Outlet, Route, Routes } from 'react-router-dom'
+import { LanguageToggle } from './components/LanguageToggle'
 import { ThemeToggle } from './components/ThemeToggle'
 import {
   applyTheme,
@@ -14,6 +16,7 @@ import { NotFoundPage } from './pages/NotFoundPage'
 import './App.css'
 
 export function AppShell() {
+  const { t } = useTranslation()
   const [theme, setTheme] = useState<Theme>(() =>
     resolveInitialTheme({
       root: typeof document === 'undefined' ? null : document.documentElement,
@@ -46,21 +49,22 @@ export function AppShell() {
         <div className="eyebrow-row">
           <div className="eyebrow-copy">
             <span className="portal-mark" aria-hidden="true" />
-            <p className="eyebrow">Characters. Search the multiverse with live API filters.</p>
+            <p className="eyebrow">{t('shell.eyebrow')}</p>
           </div>
 
           <div className="header-actions">
-            <div className="top-pills" aria-label="Application badges">
-              <span>REST API</span>
-              <span>SPA</span>
+            <div className="top-pills" aria-label={t('shell.badgesLabel')}>
+              <span>{t('shell.restApiBadge')}</span>
+              <span>{t('shell.spaBadge')}</span>
             </div>
 
+            <LanguageToggle />
             <ThemeToggle theme={theme} onToggle={handleThemeToggle} />
           </div>
         </div>
 
-        <Link to="/" className="brand" aria-label="Go to the character list">
-          <span className="brand-kicker">Interdimensional directory</span>
+        <Link to="/" className="brand" aria-label={t('shell.brandAriaLabel')}>
+          <span className="brand-kicker">{t('shell.brandKicker')}</span>
           <h1>Rick and Morty</h1>
         </Link>
       </header>
@@ -69,7 +73,7 @@ export function AppShell() {
         <Outlet />
       </main>
 
-      <footer className="app-footer">Made with love for portal travelers.</footer>
+      <footer className="app-footer">{t('shell.footer')}</footer>
       <Toaster closeButton richColors position="bottom-right" theme={theme} />
     </div>
   )

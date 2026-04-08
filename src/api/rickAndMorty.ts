@@ -4,11 +4,13 @@ const API_BASE_URL = 'https://rickandmortyapi.com/api'
 
 export class ApiError extends Error {
   status: number
+  translationKey?: string
 
-  constructor(message: string, status: number) {
+  constructor(message: string, status: number, translationKey?: string) {
     super(message)
     this.name = 'ApiError'
     this.status = status
+    this.translationKey = translationKey
   }
 }
 
@@ -17,15 +19,19 @@ async function requestJson<T>(path: string, signal?: AbortSignal) {
 
   if (!response.ok) {
     let message = 'Something went wrong while reaching the Rick and Morty API.'
+    let translationKey: string | undefined = 'errors.apiRequestFailed'
 
     try {
       const payload = (await response.json()) as { error?: string }
-      message = payload.error ?? message
+      if (payload.error) {
+        message = payload.error
+        translationKey = undefined
+      }
     } catch {
       // Keep the fallback message when the API error body is not JSON.
     }
 
-    throw new ApiError(message, response.status)
+    throw new ApiError(message, response.status, translationKey)
   }
 
   return (await response.json()) as T

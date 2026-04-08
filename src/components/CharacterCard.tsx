@@ -1,4 +1,6 @@
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import { translateGender, translateSpecies } from '../lib/locale'
 import type { Character } from '../types/rickAndMorty'
 import { StatusPill } from './StatusPill'
 
@@ -8,13 +10,15 @@ interface CharacterCardProps {
 }
 
 export function CharacterCard({ character, fromSearch }: CharacterCardProps) {
+  const { t } = useTranslation()
+
   return (
     <article className="character-card">
       <Link
         className="card-link"
         to={`/character/${character.id}`}
         state={{ fromSearch }}
-        aria-label={`Open details for ${character.name}`}
+        aria-label={t('character.openDetails', { name: character.name })}
       />
 
       <div className="character-card-media">
@@ -28,19 +32,19 @@ export function CharacterCard({ character, fromSearch }: CharacterCardProps) {
 
         <dl className="character-spec">
           <div>
-            <dt>Gender</dt>
-            <dd>{character.gender}</dd>
+            <dt>{t('character.fields.gender')}</dt>
+            <dd>{translateGender(character.gender, t)}</dd>
           </div>
           <div>
-            <dt>Species</dt>
-            <dd>{character.species}</dd>
+            <dt>{t('character.fields.species')}</dt>
+            <dd>{translateSpecies(character.species, t)}</dd>
           </div>
           <div>
-            <dt>Location</dt>
+            <dt>{t('character.fields.location')}</dt>
             <dd>{character.location.name}</dd>
           </div>
           <div>
-            <dt>Status</dt>
+            <dt>{t('character.fields.status')}</dt>
             <dd>
               <StatusPill status={character.status} />
             </dd>
