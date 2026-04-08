@@ -1,11 +1,10 @@
 :root {
+  color-scheme: light;
   font-family: var(--body-font);
   font-weight: 400;
   line-height: 1.5;
-  color: #12323c;
-  background:
-    radial-gradient(circle at top, rgba(213, 255, 121, 0.4), transparent 28%),
-    linear-gradient(180deg, #f4f4ef 0%, #eff9f4 45%, #e5f3f5 100%);
+  color: var(--text);
+  background: var(--page-root-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -39,7 +38,161 @@
   --brand-blue: #1d8cc0;
   --brand-deep: #0e5966;
   --brand-green: #39b98c;
+  --page-root-background:
+    radial-gradient(circle at top, rgba(213, 255, 121, 0.4), transparent 28%),
+    linear-gradient(180deg, #f4f4ef 0%, #eff9f4 45%, #e5f3f5 100%);
+  --body-background:
+    radial-gradient(circle at 15% 15%, rgba(138, 248, 168, 0.14), transparent 18%),
+    radial-gradient(circle at 80% 5%, rgba(121, 195, 255, 0.16), transparent 22%),
+    linear-gradient(180deg, #f5f6f0 0%, #edf8f3 48%, #e7f3f4 100%);
+  --background-grid-line: rgba(16, 60, 70, 0.018);
   --panel-shadow: 0 12px 30px rgba(16, 65, 70, 0.1);
+  --surface-background:
+    radial-gradient(circle at 8% 10%, rgba(181, 255, 181, 0.4), transparent 24%),
+    radial-gradient(circle at 92% 18%, rgba(165, 230, 255, 0.4), transparent 26%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(250, 255, 252, 0.92));
+  --surface-border: rgba(17, 90, 96, 0.1);
+  --surface-glow: radial-gradient(circle, rgba(40, 194, 169, 0.1), transparent 68%);
+  --badge-background: rgba(255, 255, 255, 0.88);
+  --badge-border: rgba(6, 35, 47, 0.12);
+  --badge-text: var(--text);
+  --brand-card-background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8)),
+    linear-gradient(135deg, rgba(27, 189, 155, 0.18), rgba(160, 244, 85, 0.22));
+  --brand-card-border: rgba(19, 117, 102, 0.12);
+  --brand-card-shadow: 0 20px 44px rgba(17, 73, 86, 0.12);
+  --brand-title-shadow:
+    -2px -2px 0 #d5ff70,
+    2px -2px 0 #d5ff70,
+    -2px 2px 0 #d5ff70,
+    2px 2px 0 #d5ff70,
+    0 12px 26px rgba(36, 139, 191, 0.25);
+  --filters-background: rgba(255, 255, 255, 0.86);
+  --filters-border: rgba(20, 94, 96, 0.12);
+  --control-background: rgba(249, 255, 252, 0.95);
+  --control-border: rgba(16, 77, 86, 0.14);
+  --control-placeholder: #7f989b;
+  --button-background: rgba(255, 255, 255, 0.96);
+  --button-border: rgba(16, 77, 86, 0.14);
+  --focus-border: rgba(20, 153, 136, 0.72);
+  --focus-ring: 0 0 0 4px rgba(57, 217, 188, 0.18);
+  --meta-dot-shadow: 0 0 0 6px rgba(71, 216, 149, 0.16);
+  --card-background: rgba(255, 255, 255, 0.92);
+  --card-border: rgba(13, 84, 84, 0.12);
+  --media-background: linear-gradient(135deg, rgba(55, 176, 200, 0.14), rgba(177, 255, 124, 0.2));
+  --active-button-border: rgba(16, 141, 138, 0.48);
+  --active-button-background:
+    linear-gradient(135deg, rgba(70, 211, 177, 0.18), rgba(182, 255, 128, 0.32));
+  --active-button-text: var(--brand-deep);
+  --loading-background:
+    linear-gradient(90deg, rgba(232, 242, 240, 0.82), rgba(255, 255, 255, 0.98), rgba(232, 242, 240, 0.82));
+  --state-background: rgba(255, 255, 255, 0.74);
+  --state-border: rgba(22, 116, 110, 0.22);
+  --detail-hero-background: rgba(255, 255, 255, 0.88);
+  --detail-hero-border: rgba(16, 83, 90, 0.12);
+  --hero-media-background:
+    linear-gradient(135deg, rgba(71, 160, 204, 0.24), rgba(190, 255, 137, 0.24));
+  --detail-panel-background: rgba(255, 255, 255, 0.84);
+  --detail-panel-border: rgba(22, 88, 88, 0.1);
+  --theme-toggle-background: rgba(255, 255, 255, 0.8);
+  --theme-toggle-border: rgba(11, 53, 63, 0.14);
+  --theme-toggle-track-background:
+    linear-gradient(135deg, rgba(70, 211, 177, 0.22), rgba(182, 255, 128, 0.32));
+  --theme-toggle-thumb-background: #ffffff;
+  --theme-toggle-thumb-shadow: 0 8px 18px rgba(17, 73, 86, 0.18);
+  --theme-toggle-copy-color: var(--muted-text);
+  --theme-toggle-state-color: var(--text);
+  --status-alive-background: rgba(82, 225, 142, 0.16);
+  --status-alive-text: #1b7a44;
+  --status-alive-dot: #32bf6c;
+  --status-dead-background: rgba(255, 131, 131, 0.16);
+  --status-dead-text: #aa4141;
+  --status-dead-dot: #e45c5c;
+  --status-unknown-background: rgba(100, 170, 212, 0.14);
+  --status-unknown-text: #2f6d93;
+  --status-unknown-dot: #4a98cb;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --text: #e4f7ff;
+  --muted-text: #9bb9c4;
+  --brand-blue: #74d9ff;
+  --brand-deep: #8deccc;
+  --brand-green: #59e9aa;
+  --page-root-background:
+    radial-gradient(circle at top, rgba(82, 202, 155, 0.2), transparent 24%),
+    linear-gradient(180deg, #081118 0%, #0a1920 45%, #0c1118 100%);
+  --body-background:
+    radial-gradient(circle at 15% 12%, rgba(101, 255, 179, 0.12), transparent 16%),
+    radial-gradient(circle at 80% 5%, rgba(94, 198, 255, 0.14), transparent 20%),
+    linear-gradient(180deg, #071017 0%, #0b161d 48%, #0d1118 100%);
+  --background-grid-line: rgba(188, 237, 255, 0.04);
+  --panel-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
+  --surface-background:
+    radial-gradient(circle at 10% 12%, rgba(88, 221, 181, 0.14), transparent 24%),
+    radial-gradient(circle at 92% 18%, rgba(93, 195, 255, 0.12), transparent 26%),
+    linear-gradient(180deg, rgba(12, 26, 34, 0.94), rgba(8, 20, 28, 0.96));
+  --surface-border: rgba(121, 218, 255, 0.14);
+  --surface-glow: radial-gradient(circle, rgba(52, 229, 189, 0.14), transparent 70%);
+  --badge-background: rgba(9, 25, 33, 0.72);
+  --badge-border: rgba(121, 218, 255, 0.16);
+  --badge-text: #dff9ff;
+  --brand-card-background:
+    linear-gradient(180deg, rgba(8, 21, 28, 0.92), rgba(8, 18, 24, 0.88)),
+    linear-gradient(135deg, rgba(27, 189, 155, 0.22), rgba(160, 244, 85, 0.12));
+  --brand-card-border: rgba(121, 218, 255, 0.16);
+  --brand-card-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+  --brand-title-shadow:
+    -2px -2px 0 rgba(179, 255, 115, 0.88),
+    2px -2px 0 rgba(179, 255, 115, 0.88),
+    -2px 2px 0 rgba(179, 255, 115, 0.88),
+    2px 2px 0 rgba(179, 255, 115, 0.88),
+    0 16px 30px rgba(63, 191, 255, 0.18);
+  --filters-background: rgba(9, 24, 31, 0.86);
+  --filters-border: rgba(121, 218, 255, 0.14);
+  --control-background: rgba(8, 22, 29, 0.92);
+  --control-border: rgba(121, 218, 255, 0.18);
+  --control-placeholder: #79939d;
+  --button-background: rgba(8, 22, 29, 0.94);
+  --button-border: rgba(121, 218, 255, 0.18);
+  --focus-border: rgba(102, 232, 199, 0.78);
+  --focus-ring: 0 0 0 4px rgba(74, 222, 173, 0.22);
+  --meta-dot-shadow: 0 0 0 6px rgba(89, 233, 170, 0.18);
+  --card-background: rgba(9, 24, 31, 0.92);
+  --card-border: rgba(121, 218, 255, 0.14);
+  --media-background: linear-gradient(135deg, rgba(77, 208, 225, 0.16), rgba(162, 255, 124, 0.16));
+  --active-button-border: rgba(102, 232, 199, 0.42);
+  --active-button-background:
+    linear-gradient(135deg, rgba(48, 181, 151, 0.28), rgba(76, 172, 255, 0.2));
+  --active-button-text: #bffae7;
+  --loading-background:
+    linear-gradient(90deg, rgba(15, 27, 35, 0.82), rgba(30, 48, 60, 0.98), rgba(15, 27, 35, 0.82));
+  --state-background: rgba(10, 24, 31, 0.74);
+  --state-border: rgba(103, 232, 199, 0.22);
+  --detail-hero-background: rgba(9, 24, 31, 0.92);
+  --detail-hero-border: rgba(121, 218, 255, 0.14);
+  --hero-media-background:
+    linear-gradient(135deg, rgba(82, 184, 255, 0.22), rgba(150, 255, 149, 0.18));
+  --detail-panel-background: rgba(9, 22, 29, 0.88);
+  --detail-panel-border: rgba(121, 218, 255, 0.12);
+  --theme-toggle-background: rgba(8, 22, 29, 0.88);
+  --theme-toggle-border: rgba(121, 218, 255, 0.2);
+  --theme-toggle-track-background:
+    linear-gradient(135deg, rgba(54, 198, 161, 0.32), rgba(92, 194, 255, 0.28));
+  --theme-toggle-thumb-background: #dff9ff;
+  --theme-toggle-thumb-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+  --theme-toggle-copy-color: #9cc0ca;
+  --theme-toggle-state-color: #e4f7ff;
+  --status-alive-background: rgba(59, 222, 138, 0.18);
+  --status-alive-text: #83efaf;
+  --status-alive-dot: #42d585;
+  --status-dead-background: rgba(255, 109, 109, 0.18);
+  --status-dead-text: #ff9e9e;
+  --status-dead-dot: #ff7676;
+  --status-unknown-background: rgba(92, 183, 255, 0.16);
+  --status-unknown-text: #93d4ff;
+  --status-unknown-dot: #60b4ff;
 }
 
 * {
@@ -56,10 +209,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   color: var(--text);
-  background:
-    radial-gradient(circle at 15% 15%, rgba(138, 248, 168, 0.14), transparent 18%),
-    radial-gradient(circle at 80% 5%, rgba(121, 195, 255, 0.16), transparent 22%),
-    linear-gradient(180deg, #f5f6f0 0%, #edf8f3 48%, #e7f3f4 100%);
+  background: var(--body-background);
 }
 
 body::before {
@@ -68,8 +218,8 @@ body::before {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(16, 60, 70, 0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16, 60, 70, 0.018) 1px, transparent 1px);
+    linear-gradient(var(--background-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--background-grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.8), transparent 82%);
 }
