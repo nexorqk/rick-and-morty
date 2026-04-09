@@ -1,9 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is([data-theme='dark'] *));
 
 :root {
   color-scheme: light;
@@ -118,38 +117,38 @@
   --status-unknown-background: rgba(100, 170, 212, 0.14);
   --status-unknown-text: #2f6d93;
   --status-unknown-dot: #4a98cb;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: rgba(255, 255, 255, 0.82);
+  --foreground: var(--text);
+  --card: var(--card-background);
+  --card-foreground: var(--text);
+  --popover: var(--filters-background);
+  --popover-foreground: var(--text);
+  --primary: var(--brand-deep);
+  --primary-foreground: #f4fffb;
+  --secondary: var(--badge-background);
+  --secondary-foreground: var(--text);
+  --muted: rgba(20, 94, 96, 0.08);
+  --muted-foreground: var(--muted-text);
+  --accent: rgba(70, 211, 177, 0.18);
+  --accent-foreground: var(--brand-deep);
+  --destructive: #ca5f5f;
+  --border: var(--button-border);
+  --input: var(--control-border);
+  --ring: var(--focus-border);
+  --chart-1: var(--brand-green);
+  --chart-2: var(--brand-blue);
+  --chart-3: #66d9c7;
+  --chart-4: #9dd86f;
+  --chart-5: #7cb8d9;
+  --radius: 1rem;
+  --sidebar: var(--card-background);
+  --sidebar-foreground: var(--text);
+  --sidebar-primary: var(--brand-deep);
+  --sidebar-primary-foreground: #f4fffb;
+  --sidebar-accent: var(--badge-background);
+  --sidebar-accent-foreground: var(--text);
+  --sidebar-border: var(--card-border);
+  --sidebar-ring: var(--focus-border);
 }
 
 :root[data-theme='dark'] {
@@ -232,6 +231,38 @@
   --status-unknown-background: rgba(92, 183, 255, 0.16);
   --status-unknown-text: #93d4ff;
   --status-unknown-dot: #60b4ff;
+  --background: rgba(8, 22, 29, 0.92);
+  --foreground: var(--text);
+  --card: var(--card-background);
+  --card-foreground: var(--text);
+  --popover: var(--filters-background);
+  --popover-foreground: var(--text);
+  --primary: var(--brand-deep);
+  --primary-foreground: #062329;
+  --secondary: rgba(18, 42, 50, 0.84);
+  --secondary-foreground: var(--text);
+  --muted: rgba(121, 218, 255, 0.1);
+  --muted-foreground: var(--muted-text);
+  --accent: rgba(48, 181, 151, 0.28);
+  --accent-foreground: #dff9ff;
+  --destructive: #ff8f8f;
+  --border: var(--button-border);
+  --input: var(--control-border);
+  --ring: var(--focus-border);
+  --chart-1: var(--brand-green);
+  --chart-2: var(--brand-blue);
+  --chart-3: #66d9c7;
+  --chart-4: #a3ef9c;
+  --chart-5: #60b4ff;
+  --radius: 1rem;
+  --sidebar: var(--card-background);
+  --sidebar-foreground: var(--text);
+  --sidebar-primary: var(--brand-deep);
+  --sidebar-primary-foreground: #062329;
+  --sidebar-accent: rgba(18, 42, 50, 0.84);
+  --sidebar-accent-foreground: var(--text);
+  --sidebar-border: var(--card-border);
+  --sidebar-ring: var(--focus-border);
 }
 
 * {
@@ -282,8 +313,8 @@ img {
 }
 
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: 'Geist Variable', sans-serif;
+  --font-heading: var(--display-font);
+  --font-sans: var(--body-font);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -315,6 +346,9 @@ img {
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
+  --color-button-surface: var(--button-background);
+  --color-control: var(--control-background);
+  --color-control-placeholder: var(--control-placeholder);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -322,49 +356,18 @@ img {
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --shadow-panel: var(--panel-shadow);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
   }
+
   html {
     @apply font-sans;
   }

@@ -1,4 +1,9 @@
+import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { NativeSelect } from '@/components/ui/native-select'
 import {
   GENDER_OPTIONS,
   SPECIES_OPTIONS,
@@ -29,6 +34,10 @@ export function FilterBar({
   onReset,
 }: FilterBarProps) {
   const { t } = useTranslation()
+  const nameId = useId()
+  const speciesId = useId()
+  const genderId = useId()
+  const statusId = useId()
   const hasActiveFilters =
     Boolean(filters.name) ||
     Boolean(filters.species) ||
@@ -38,19 +47,25 @@ export function FilterBar({
   return (
     <section className="filters-card" aria-label={t('list.filters.sectionLabel')}>
       <div className="filters-row">
-        <label className="filter-group">
-          <span className="visually-hidden">{t('list.filters.nameLabel')}</span>
-          <input
+        <div className="filter-field">
+          <Label htmlFor={nameId} className="filter-field-label">
+            {t('list.filters.nameLabel')}
+          </Label>
+          <Input
+            id={nameId}
             type="search"
             value={draftName}
             onChange={(event) => onDraftNameChange(event.target.value)}
             placeholder={t('list.filters.namePlaceholder')}
           />
-        </label>
+        </div>
 
-        <label className="filter-group">
-          <span className="visually-hidden">{t('list.filters.speciesLabel')}</span>
-          <select
+        <div className="filter-field">
+          <Label htmlFor={speciesId} className="filter-field-label">
+            {t('list.filters.speciesLabel')}
+          </Label>
+          <NativeSelect
+            id={speciesId}
             value={filters.species}
             onChange={(event) => onSpeciesChange(event.target.value)}
           >
@@ -60,12 +75,15 @@ export function FilterBar({
                 {translateSpecies(species, t)}
               </option>
             ))}
-          </select>
-        </label>
+          </NativeSelect>
+        </div>
 
-        <label className="filter-group">
-          <span className="visually-hidden">{t('list.filters.genderLabel')}</span>
-          <select
+        <div className="filter-field">
+          <Label htmlFor={genderId} className="filter-field-label">
+            {t('list.filters.genderLabel')}
+          </Label>
+          <NativeSelect
+            id={genderId}
             value={filters.gender}
             onChange={(event) => onGenderChange(event.target.value as GenderFilterValue)}
           >
@@ -74,12 +92,15 @@ export function FilterBar({
                 {option ? translateGender(option, t) : t('list.filters.genderPlaceholder')}
               </option>
             ))}
-          </select>
-        </label>
+          </NativeSelect>
+        </div>
 
-        <label className="filter-group">
-          <span className="visually-hidden">{t('list.filters.statusLabel')}</span>
-          <select
+        <div className="filter-field">
+          <Label htmlFor={statusId} className="filter-field-label">
+            {t('list.filters.statusLabel')}
+          </Label>
+          <NativeSelect
+            id={statusId}
             value={filters.status}
             onChange={(event) => onStatusChange(event.target.value as StatusFilterValue)}
           >
@@ -88,17 +109,19 @@ export function FilterBar({
                 {option ? translateStatus(option, t) : t('list.filters.statusPlaceholder')}
               </option>
             ))}
-          </select>
-        </label>
+          </NativeSelect>
+        </div>
 
-        <button
-          className="ghost-button"
+        <Button
+          className="filter-reset-button"
+          variant="outline"
+          size="lg"
           type="button"
           onClick={onReset}
           disabled={!hasActiveFilters && filters.page === 1}
         >
           {t('common.clear')}
-        </button>
+        </Button>
       </div>
 
       <div className="filter-actions">

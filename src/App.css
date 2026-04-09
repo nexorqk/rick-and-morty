@@ -289,13 +289,24 @@
   gap: 12px;
 }
 
-.filter-group {
+.filter-field {
   display: grid;
   gap: 8px;
 }
 
-.filter-group input,
-.filter-group select,
+.filter-field-label {
+  color: var(--muted-text);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.filter-reset-button {
+  min-width: 148px;
+  align-self: end;
+  justify-self: start;
+}
+
 .page-button,
 .ghost-button,
 .back-link,
@@ -307,21 +318,6 @@
   font: inherit;
 }
 
-.filter-group input,
-.filter-group select {
-  width: 100%;
-  padding: 0 14px;
-  background: var(--control-background);
-  color: var(--text);
-  transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
-}
-
-.filter-group input::placeholder {
-  color: var(--control-placeholder);
-}
-
-.filter-group input:focus,
-.filter-group select:focus,
 .page-button:focus-visible,
 .ghost-button:focus-visible,
 .back-link:focus-visible,
