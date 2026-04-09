@@ -12,7 +12,7 @@ describe('fetchCharacters', () => {
       vi.fn().mockResolvedValue({
         ok: false,
         status: 404,
-        json: async () => ({ error: 'There is nothing here' }),
+        json: () => Promise.resolve({ error: 'There is nothing here' }),
       }),
     )
 
@@ -34,6 +34,30 @@ describe('fetchCharacters', () => {
       results: [],
     })
   })
+
+  it('throws a translated network error when the API cannot be reached', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockRejectedValue(new TypeError('Failed to fetch')),
+    )
+
+    await expect(
+      fetchCharacters({
+        page: 1,
+        name: '',
+        species: '',
+        status: '',
+        gender: '',
+      }),
+    ).rejects.toEqual(
+      expect.objectContaining<ApiError>({
+        name: 'ApiError',
+        status: 0,
+        message: 'Something went wrong while reaching the Rick and Morty API.',
+        translationKey: 'errors.networkUnavailable',
+      }),
+    )
+  })
 })
 
 describe('fetchCharacterById', () => {
@@ -47,7 +71,7 @@ describe('fetchCharacterById', () => {
       vi.fn().mockResolvedValue({
         ok: false,
         status: 404,
-        json: async () => ({ error: 'Character not found' }),
+        json: () => Promise.resolve({ error: 'Character not found' }),
       }),
     )
 

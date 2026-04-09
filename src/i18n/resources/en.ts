@@ -97,6 +97,7 @@ const en = {
   },
   errors: {
     apiRequestFailed: 'Something went wrong while reaching the Rick and Morty API.',
+    networkUnavailable: 'The Rick and Morty API is currently unreachable.',
   },
   values: {
     language: {

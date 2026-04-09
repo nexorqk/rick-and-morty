@@ -1,51 +1,51 @@
-import { useQuery } from '@tanstack/react-query'
-import { useEffect, useEffectEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation, useParams } from 'react-router-dom'
-import { toast } from 'sonner'
-import { ApiError, fetchCharacterById } from '../api/rickAndMorty'
+import { Link } from 'react-router-dom'
+import { useCharacterDetailsController } from '../features/characters/details/useCharacterDetailsController'
+import { getDisplayErrorMessage, isNotFoundApiError } from '../lib/errors'
 import {
   formatCharacterCreatedDate,
   translateGender,
   translateSpecies,
   translateStatus,
 } from '../lib/locale'
+import { buildDocumentTitle, useDocumentMeta } from '../lib/meta'
+import { useQueryErrorFeedback } from '../hooks/useQueryErrorFeedback'
 import { StatusPill } from '../components/StatusPill'
 
 export function CharacterDetailsPage() {
   const { i18n, t } = useTranslation()
-  const { characterId } = useParams()
-  const location = useLocation()
-  const numericCharacterId = Number(characterId)
-  const isValidCharacterId = Number.isInteger(numericCharacterId) && numericCharacterId > 0
-  const fromSearch =
-    typeof location.state === 'object' &&
-    location.state &&
-    'fromSearch' in location.state &&
-    typeof location.state.fromSearch === 'string'
-      ? location.state.fromSearch
-      : ''
+  const {
+    characterQuery,
+    fromSearch,
+    isValidCharacterId,
+    numericCharacterId,
+  } = useCharacterDetailsController()
+  const metaTitle =
+    !isValidCharacterId
+      ? t('details.invalidIdTitle')
+      : characterQuery.isError && isNotFoundApiError(characterQuery.error)
+        ? t('details.missingTitle')
+        : characterQuery.data?.name ?? t('details.title')
 
-  const characterQuery = useQuery({
-    queryKey: ['character', numericCharacterId],
-    enabled: isValidCharacterId,
-    queryFn: ({ signal }) => fetchCharacterById(numericCharacterId, signal),
+  useDocumentMeta({
+    title: buildDocumentTitle(metaTitle),
+    description: t('details.copy'),
   })
 
-  const showErrorToast = useEffectEvent((error: Error) => {
-    const message =
-      error instanceof ApiError && error.translationKey
-        ? t(error.translationKey)
-        : error.message || t('errors.apiRequestFailed')
-
-    toast.error(message)
+  useQueryErrorFeedback({
+    error: characterQuery.isError ? characterQuery.error : null,
+    fallbackKey: 'errors.apiRequestFailed',
+    isError: characterQuery.isError,
+    t,
+    shouldReport: (error) => !isNotFoundApiError(error),
+    shouldToast: () => false,
+    context: {
+      area: 'character-details',
+      extra: {
+        characterId: numericCharacterId,
+      },
+    },
   })
-
-  useEffect(() => {
-    if (characterQuery.isError) {
-      showErrorToast(characterQuery.error)
-    }
-  }, [characterQuery.error, characterQuery.isError])
 
   if (!isValidCharacterId) {
     return (
@@ -73,8 +73,7 @@ export function CharacterDetailsPage() {
   }
 
   if (characterQuery.isError) {
-    const isMissingCharacter =
-      characterQuery.error instanceof ApiError && characterQuery.error.status === 404
+    const isMissingCharacter = isNotFoundApiError(characterQuery.error)
 
     return (
       <section className="detail-surface">
@@ -83,9 +82,7 @@ export function CharacterDetailsPage() {
           <p>
             {isMissingCharacter
               ? t('details.missingCopy')
-              : characterQuery.error instanceof ApiError && characterQuery.error.translationKey
-                ? t(characterQuery.error.translationKey)
-                : characterQuery.error.message}
+              : getDisplayErrorMessage(characterQuery.error, t, 'errors.apiRequestFailed')}
           </p>
           <div className="filter-actions">
             <Link className="back-link" to={`/${fromSearch}`}>

@@ -1,25 +1,12 @@
-import {
-  keepPreviousData,
-  useQuery,
-} from '@tanstack/react-query'
-import {
-  useEffect,
-  useEffectEvent,
-  useTransition,
-} from 'react'
 import { useTranslation } from 'react-i18next'
-import { useLocation, useSearchParams } from 'react-router-dom'
-import { toast } from 'sonner'
-import { ApiError, fetchCharacters } from '../api/rickAndMorty'
+import { ApiError } from '../api/rickAndMorty'
 import { CharacterCard } from '../components/CharacterCard'
 import { FilterBar } from '../components/FilterBar'
 import { Pagination } from '../components/Pagination'
-import {
-  buildCharacterSearchParams,
-  DEFAULT_FILTERS,
-  parseCharacterFilters,
-} from '../lib/characterFilters'
-import type { CharacterFilters, GenderFilterValue, StatusFilterValue } from '../types/rickAndMorty'
+import { useCharacterListController } from '../features/characters/list/useCharacterListController'
+import { getDisplayErrorMessage } from '../lib/errors'
+import { buildDocumentTitle, useDocumentMeta } from '../lib/meta'
+import { useQueryErrorFeedback } from '../hooks/useQueryErrorFeedback'
 
 function LoadingGrid() {
   return (
@@ -33,58 +20,50 @@ function LoadingGrid() {
 
 export function CharacterListPage() {
   const { t } = useTranslation()
-  const location = useLocation()
-  const [searchParams, setSearchParams] = useSearchParams()
-  const [isTransitionPending, startTransition] = useTransition()
-  const filters = parseCharacterFilters(searchParams)
+  const {
+    charactersQuery,
+    filters,
+    fromSearch,
+    isBusy,
+    onDraftNameChange,
+    onGenderChange,
+    onPageChange,
+    onReset,
+    onSpeciesChange,
+    onStatusChange,
+    totalCharacters,
+    totalPages,
+  } = useCharacterListController()
 
-  const updateSearch = (
-    nextFilters: CharacterFilters,
-    options?: {
-      replace?: boolean
+  useDocumentMeta({
+    title: buildDocumentTitle(t('list.title')),
+    description: t('list.copy'),
+  })
+
+  useQueryErrorFeedback({
+    error: charactersQuery.isError ? charactersQuery.error : null,
+    fallbackKey: 'list.errorFallback',
+    isError: charactersQuery.isError,
+    t,
+    shouldReport: (error) => !(error instanceof ApiError && error.status === 404),
+    shouldToast: () => Boolean(charactersQuery.data),
+    context: {
+      area: 'character-list',
+      extra: {
+        filters,
+      },
     },
-  ) => {
-    startTransition(() => {
-      setSearchParams(buildCharacterSearchParams(nextFilters), {
-        replace: options?.replace,
-      })
-    })
-  }
-
-  const charactersQuery = useQuery({
-    queryKey: ['characters', filters.page, filters.name, filters.species, filters.status, filters.gender],
-    queryFn: ({ signal }) => fetchCharacters(filters, signal),
-    placeholderData: keepPreviousData,
   })
-
-  const showErrorToast = useEffectEvent((error: Error) => {
-    const message =
-      error instanceof ApiError && error.translationKey
-        ? t(error.translationKey)
-        : error.message || t('list.errorFallback')
-
-    toast.error(message)
-  })
-
-  useEffect(() => {
-    if (charactersQuery.isError) {
-      showErrorToast(charactersQuery.error)
-    }
-  }, [charactersQuery.error, charactersQuery.isError])
-
-  const isBusy = charactersQuery.isFetching || isTransitionPending
-  const totalPages = charactersQuery.data?.info.pages ?? 0
-  const totalCharacters = charactersQuery.data?.info.count ?? 0
 
   return (
-    <section className="page-surface">
+    <section className="page-surface" aria-busy={isBusy}>
       <div className="page-toolbar">
         <div>
           <h2 className="page-title">{t('list.title')}</h2>
           <p className="page-copy">{t('list.copy')}</p>
         </div>
 
-        <span className="page-pill">
+        <span className="page-pill" aria-live="polite">
           {totalCharacters > 0
             ? t('list.results', { count: totalCharacters })
             : t('list.liveSearch')}
@@ -95,40 +74,11 @@ export function CharacterListPage() {
         filters={filters}
         draftName={filters.name}
         isBusy={isBusy}
-        onDraftNameChange={(value) =>
-          updateSearch(
-            {
-              ...filters,
-              name: value.trimStart(),
-              page: 1,
-            },
-            { replace: true },
-          )
-        }
-        onSpeciesChange={(value) =>
-          updateSearch({
-            ...filters,
-            species: value,
-            page: 1,
-          })
-        }
-        onGenderChange={(value: GenderFilterValue) =>
-          updateSearch({
-            ...filters,
-            gender: value,
-            page: 1,
-          })
-        }
-        onStatusChange={(value: StatusFilterValue) =>
-          updateSearch({
-            ...filters,
-            status: value,
-            page: 1,
-          })
-        }
-        onReset={() => {
-          updateSearch(DEFAULT_FILTERS)
-        }}
+        onDraftNameChange={onDraftNameChange}
+        onSpeciesChange={onSpeciesChange}
+        onGenderChange={onGenderChange}
+        onStatusChange={onStatusChange}
+        onReset={onReset}
       />
 
       <section className="page-section">
@@ -140,10 +90,7 @@ export function CharacterListPage() {
           <div className="error-state" role="alert">
             <strong>{t('list.errorTitle')}</strong>
             <p>
-              {charactersQuery.error instanceof ApiError &&
-              charactersQuery.error.translationKey
-                ? t(charactersQuery.error.translationKey)
-                : charactersQuery.error.message || t('list.errorFallback')}
+              {getDisplayErrorMessage(charactersQuery.error, t, 'list.errorFallback')}
             </p>
             <button
               className="retry-button"
@@ -164,7 +111,7 @@ export function CharacterListPage() {
             <button
               className="ghost-button"
               type="button"
-              onClick={() => updateSearch(DEFAULT_FILTERS)}
+              onClick={onReset}
             >
               {t('common.resetFilters')}
             </button>
@@ -178,7 +125,7 @@ export function CharacterListPage() {
                 <CharacterCard
                   key={character.id}
                   character={character}
-                  fromSearch={location.search}
+                  fromSearch={fromSearch}
                 />
               ))}
             </div>
@@ -187,12 +134,7 @@ export function CharacterListPage() {
               page={filters.page}
               totalPages={totalPages}
               disabled={isBusy}
-              onPageChange={(page) =>
-                updateSearch({
-                  ...filters,
-                  page,
-                })
-              }
+              onPageChange={onPageChange}
             />
           </>
         ) : null}

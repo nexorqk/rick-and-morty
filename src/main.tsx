@@ -5,6 +5,7 @@ import { BrowserRouter } from 'react-router-dom'
 import './i18n'
 import App from './App'
 import './index.css'
+import { initMonitoring } from './lib/monitoring'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -15,6 +16,8 @@ const queryClient = new QueryClient({
     },
   },
 })
+
+initMonitoring()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

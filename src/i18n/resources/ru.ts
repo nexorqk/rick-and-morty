@@ -99,6 +99,7 @@ const ru = {
   },
   errors: {
     apiRequestFailed: 'При обращении к API Rick and Morty что-то пошло не так.',
+    networkUnavailable: 'API Rick and Morty сейчас недоступен.',
   },
   values: {
     language: {

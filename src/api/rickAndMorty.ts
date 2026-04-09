@@ -1,6 +1,5 @@
 import type { Character, CharacterFilters, CharacterListResponse } from '../types/rickAndMorty'
-
-const API_BASE_URL = 'https://rickandmortyapi.com/api'
+import { appEnv } from '../lib/env'
 
 export class ApiError extends Error {
   status: number
@@ -15,7 +14,17 @@ export class ApiError extends Error {
 }
 
 async function requestJson<T>(path: string, signal?: AbortSignal) {
-  const response = await fetch(`${API_BASE_URL}${path}`, { signal })
+  let response: Response
+
+  try {
+    response = await fetch(`${appEnv.apiBaseUrl}${path}`, { signal })
+  } catch {
+    throw new ApiError(
+      'Something went wrong while reaching the Rick and Morty API.',
+      0,
+      'errors.networkUnavailable',
+    )
+  }
 
   if (!response.ok) {
     let message = 'Something went wrong while reaching the Rick and Morty API.'
