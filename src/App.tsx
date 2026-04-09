@@ -53,11 +53,6 @@ export function AppShell() {
           </div>
 
           <div className="header-actions">
-            <div className="top-pills" aria-label={t('shell.badgesLabel')}>
-              <span>{t('shell.restApiBadge')}</span>
-              <span>{t('shell.spaBadge')}</span>
-            </div>
-
             <LanguageToggle />
             <ThemeToggle theme={theme} onToggle={handleThemeToggle} />
           </div>

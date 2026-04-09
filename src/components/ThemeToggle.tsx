@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Switch, SwitchThumb } from '@/components/ui/switch'
 import type { Theme } from '../lib/theme'
 
 interface ThemeToggleProps {
@@ -11,12 +12,12 @@ export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
   const isDarkTheme = theme === 'dark'
 
   return (
-    <button
+    <Switch
       className="theme-toggle"
-      type="button"
-      onClick={onToggle}
+      size="custom"
+      checked={isDarkTheme}
+      onCheckedChange={() => onToggle()}
       aria-label={isDarkTheme ? t('common.switchToLightTheme') : t('common.switchToDarkTheme')}
-      aria-pressed={isDarkTheme}
     >
       <span className="theme-toggle-copy">
         <span className="theme-toggle-kicker">{t('common.theme')}</span>
@@ -26,8 +27,8 @@ export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
       </span>
 
       <span className="theme-toggle-track" aria-hidden="true">
-        <span className="theme-toggle-thumb" />
+        <SwitchThumb className="theme-toggle-thumb" />
       </span>
-    </button>
+    </Switch>
   )
 }

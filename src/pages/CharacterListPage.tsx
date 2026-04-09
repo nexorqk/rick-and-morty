@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Badge } from '@/components/ui/badge'
 import { ApiError } from '../api/rickAndMorty'
 import { CharacterCard } from '../components/CharacterCard'
 import { FilterBar } from '../components/FilterBar'
@@ -63,11 +64,11 @@ export function CharacterListPage() {
           <p className="page-copy">{t('list.copy')}</p>
         </div>
 
-        <span className="page-pill" aria-live="polite">
+        <Badge className="page-pill" variant="secondary" aria-live="polite">
           {totalCharacters > 0
             ? t('list.results', { count: totalCharacters })
             : t('list.liveSearch')}
-        </span>
+        </Badge>
       </div>
 
       <FilterBar

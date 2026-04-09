@@ -60,7 +60,7 @@ describe('AppShell controls', () => {
     renderAppShell()
 
     expect(
-      screen.getByRole('button', { name: /switch to light theme/i }),
+      screen.getByRole('switch', { name: /switch to light theme/i }),
     ).toBeInTheDocument()
 
     await waitFor(() => {
@@ -74,7 +74,7 @@ describe('AppShell controls', () => {
 
     renderAppShell()
 
-    await user.click(screen.getByRole('button', { name: /switch to dark theme/i }))
+    await user.click(screen.getByRole('switch', { name: /switch to dark theme/i }))
 
     await waitFor(() => {
       expect(document.documentElement.dataset.theme).toBe('dark')
@@ -82,7 +82,7 @@ describe('AppShell controls', () => {
 
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark')
     expect(
-      screen.getByRole('button', { name: /switch to light theme/i }),
+      screen.getByRole('switch', { name: /switch to light theme/i }),
     ).toBeInTheDocument()
   })
 
